@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Nilai Mahasiswa - Tugas Pemrograman Web</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.5;
+        }
+        .header-title {
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+        .search-box {
+            border: 1px solid black;
+            padding: 15px;
+            width: 320px;
+            margin-bottom: 20px;
+        }
+        .search-box label {
+            cursor: pointer;
+            margin-left: 5px;
+        }
+        .search-box button {
+            margin-top: 10px;
+            display: block;
+            padding: 3px 10px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            max-width: 600px;
+            border: 2px solid black;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #000;
+            color: #fff;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-title">
+        Selamat! Berikut adalah Daftar Mahasiswa yang mendapat<br>
+        Nilai A Pemograman Web SI Tahun Ajaran 2023/2024
+    </div>
+
+    <div class="search-box">
+        <label><input type="radio" name="kelas" value="all" checked> All</label><br>
+        <label><input type="radio" name="kelas" value="A"> Kelas A</label><br>
+        <label><input type="radio" name="kelas" value="B"> Kelas B</label><br>
+        <button id="btnSearch">Search</button>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>NRP</th>
+                <th>NAMA</th>
+                <th>KELAS</th>
+                <th>NILAI AKHIR</th>
+            </tr>
+        </thead>
+        <tbody id="dataMahasiswa">
+            </tbody>
+    </table>
+
+    <script>
+        var dbMahasiswa = {
+            all: [
+                {NRP: "1072001", NAMA: "Budi", KELAS: "A", NILAI_AKHIR: 98},
+                {NRP: "1072002", NAMA: "Andi", KELAS: "B", NILAI_AKHIR: 80},
+                {NRP: "1072003", NAMA: "Cindy", KELAS: "A", NILAI_AKHIR: 70}
+            ],
+            A: [
+                {NRP: "1072001", NAMA: "Budi", KELAS: "A", NILAI_AKHIR: 98},
+                {NRP: "1072003", NAMA: "Cindy", KELAS: "A", NILAI_AKHIR: 70}
+            ],
+            B: [
+                {NRP: "1072002", NAMA: "Andi", KELAS: "B", NILAI_AKHIR: 80}
+            ]
+        };
+
+        $(function() {
+            $('#btnSearch').click(function() {
+                var val = $('input[name="kelas"]:checked').val();
+                var data = dbMahasiswa[val];
+
+                var $tb = $('#dataMahasiswa').empty();
+
+                $.each(data, function(i, d) {
+                    $tb.append(
+                        '<tr>' +
+                            '<td>' + d.NRP + '</td>' +
+                            '<td>' + d.NAMA + '</td>' +
+                            '<td>' + d.KELAS + '</td>' +
+                            '<td>' + d.NILAI_AKHIR + '</td>' +
+                        '</tr>'
+                    );
+                });
+
+                $tb.find('tr:even').css('background', '#ffc');
+                $tb.find('tr:odd').css('background', '#cfa');
+            });
+        });
+    </script>
+
+</body>
+</html>

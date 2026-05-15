@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soal 2 - Portal S1 Sistem Informasi</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        body {
+            font-family: "Times New Roman", Times, serif; 
+            margin: 20px;
+        }
+        #hasilPortal {
+            border: 2px solid #888;
+            width: 700px;
+            display: none;
+        }
+        .header {
+            text-align: center;
+            padding: 15px;
+            border-bottom: 2px solid #888;
+        }
+        .header a {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: blue;
+            text-decoration: underline;
+        }
+        .content {
+            padding: 10px 15px;
+        }
+        .course-item {
+            margin-bottom: 25px;
+        }
+        .course-title {
+            color: blue;
+            text-decoration: underline;
+            font-size: 1em;
+        }
+        .course-meta {
+            margin-bottom: 10px;
+        }
+        .course-desc {
+            margin-bottom: 10px;
+            text-align: justify;
+            line-height: 1.4;
+        }
+        .footer {
+            padding: 5px 15px;
+            border-top: 2px solid #888;
+            font-size: 0.9em;
+        }
+        button {
+            margin-top: 15px;
+            padding: 3px 15px;
+        }
+        a {
+            color: blue;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="hasilPortal"></div>
+
+    <button id="btnLook">Look</button>
+
+    <script>
+        var dataSI = {
+            Title: { text: "Portal S1-Sistem Informasi", link: "#" },
+            Content: [
+                {
+                    kode: "BIE02",
+                    nama_mk: "Pemrograman Web",
+                    link_mk: "#",
+                    dosen: "Dosen S1-SI",
+                    tanggal: "01-January-2023",
+                    deskripsi: "Matakuliah ini akan mengenalkan dan mengajarkan mahasiswa tentang dasar-dasar dalam pemrograman web. Di sini mahasiswa akan mempelajari penulisan tag-tag HTML sebagai pembentuk dasar dari suatu halaman web, mahasiswa juga akan mempelajari CSS sebagai pelengkap fungsionalitas dari HTML.<br>Selain itu mahasiswa juga akan mempelajari pemrograman web di sisi klien (client side scripting) dengan menggunakan Java Script. Dan sebagai pengenalan teknologi baru, mahasiswa juga akan mempelajari sekilas mengenai teknologi JQuery dan teknologi JSON.",
+                    link_univ: "#",
+                    tags: "S1-Sistem Informasi, Pemrograman Web"
+                },
+                {
+                    kode: "IS407",
+                    nama_mk: "Basis Data 2",
+                    link_mk: "#",
+                    dosen: "Dosen S1-SI",
+                    tanggal: "01-January-2023",
+                    deskripsi: "Mata kuliah ini mengajarkan kepada mahasiswa bahasa pemrograman SQL yang meliputi : Perintah SQL untuk mengambil data dari tabel dan mengurutkan data, fungsi-fungsi yang terdapat pada oracle seperti fungsi tanggal dll, Join table, Operasi DDL, DML, Constraint, Subquery, View, Index dan PL/SQL.",
+                    link_univ: "#",
+                    tags: "S1-Sistem Informasi, Basis Data 2"
+                }
+            ],
+            Generator: "©S1-SI FIT UKM"
+        };
+
+        $(function() {
+            $('#btnLook').click(function() {
+                var html = '<div class="header">' +
+                           '<a href="' + dataSI.Title.link + '">' + dataSI.Title.text + '</a>' +
+                           '</div><div class="content">';
+
+                $.each(dataSI.Content, function(i, v) {
+                    html += '<div class="course-item">' +
+                            '<a href="' + v.link_mk + '" class="course-title">' + v.kode + ' - ' + v.nama_mk + '</a><br>' +
+                            '<div class="course-meta">By : ' + v.dosen + ' / <i>' + v.tanggal + '</i></div>' +
+                            '<div class="course-desc">' + v.deskripsi + '</div>' +
+                            '<div>Universitas : <a href="' + v.link_univ + '">Click Here</a></div>' +
+                            '<div>Tag(s) : ' + v.tags + '</div>' +
+                            '</div>';
+                });
+
+                html += '</div><div class="footer">' + dataSI.Generator + '</div>';
+
+                $('#hasilPortal').html(html).show();
+            });
+        });
+    </script>
+
+</body>
+</html>
